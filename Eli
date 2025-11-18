@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vianza - Temukan Pasangan Sempurnamu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'EB Garamond', serif;
+        }
+        
+        body {
+            background-color: #FDEDED;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #FDEDED;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+        
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            padding: 20px 25px;
+            color: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-logo {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        /* Home Screen */
+        .home-screen {
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .profiles-container {
+            padding: 20px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+            animation: slideUp 0.5s;
+            transition: transform 0.3s;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .profile-avatar {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e63946, #f77f00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.35);
+            border: 4px solid white;
+        }
+        
+        .profile-info {
+            text-align: center;
+        }
+        
+        .profile-name {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .profile-age {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .profile-interests {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .interest-badge {
+            background-color: #FDEDED;
+            color: #e63946;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.15rem;
+            border: 2px solid #e63946;
+            font-weight: 600;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .btn-action {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-skip {
+            background: linear-gradient(135deg, #adb5bd, #6c757d);
+            color: white;
+        }
+        
+        .btn-skip:hover {
+            transform: scale(1.2) rotate(-15deg);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+        }
+        
+        .btn-match {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            color: white;
+        }
+        
+        .btn-match:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.5);
+            animation: heartbeat 0.6s;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1.2); }
+            25%, 75% { transform: scale(1.3); }
+            50% { transform: scale(1.25); }
+        }
+        
+        .no-profiles {
+            text-align: center;
+            padding: 70px 30px;
+        }
+        
+        .no-profiles-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+        }
+        
+        .no-profiles h3 {
+            font-size: 2.2rem;
+            color: #e63946;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        
+        .no-profiles p {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Matches Screen */
+        .matches-screen {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .matches-container {
+            padding: 20px;
+        }
+        
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .match-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+        
+        .match-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e63946, #f77f00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+            border: 3px solid #FDEDED;
+        }
+        
+        .match-info {
+            flex-grow: 1;
+        }
+        
+        .match-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .match-message {
+            font-size: 1.05rem;
+            color: #999;
+        }
+        
+        .match-badge {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .no-matches {
+            text-align: center;
+            padding: 90px 30px;
+        }
+        
+        .no-matches-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+        }
+        
+        .no-matches h3 {
+            font-size: 2.2rem;
+            color: #e63946;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        
+        .no-matches p {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Chat Screen */
+        .chat-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #FDEDED;
+            z-index: 1000;
+            animation: slideInRight 0.3s;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-back {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+        
+        .btn-back:hover {
+            transform: translateX(-5px);
+        }
+        
+        .chat-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: #e63946;
+            font-weight: 700;
+        }
+        
+        .chat-partner-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .chat-messages {
+            height: calc(100vh - 165px);
+            overflow-y: auto;
+            padding: 25px 20px;
+        }
+        
+        .message {
+            margin-bottom: 22px;
+            display: flex;
+            animation: messageSlide 0.3s;
+        }
+        
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.sent {
+            justify-content: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 75%;
+            padding: 15px 22px;
+            border-radius: 22px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        
+        .message.sent .message-bubble {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+        
+        .message.received .message-bubble {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        
+        .chat-input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 18px 20px;
+            border-top: 2px solid #e63946;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.05);
+        }
+        
+        .chat-input {
+            flex-grow: 1;
+            border: 2px solid #e63946;
+            border-radius: 25px;
+            padding: 13px 22px;
+            font-size: 1.15rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .chat-input:focus {
+            border-color: #d62828;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+        
+        .btn-send {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #e63946, #d62828);
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 15px rgba(230, 57, 70, 0.3);
+        }
+        
+        .btn-send:hover {
+            transform: scale(1.15);
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid #e63946;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 10px 25px;
+            border-radius: 18px;
+        }
+        
+        .nav-item:hover {
+            transform: translateY(-4px);
+        }
+        
+        .nav-icon {
+            font-size: 2rem;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        
+        .nav-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .nav-item.active {
+            background-color: #FDEDED;
+        }
+        
+        .nav-item.active .nav-icon,
+        .nav-item.active .nav-label {
+            color: #e63946;
+        }
+        
+        /* Match Notification */
+        .match-notification {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .match-content {
+            background: white;
+            border-radius: 35px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 380px;
+            margin: 20px;
+            animation: scaleUp 0.5s;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes scaleUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .match-icon {
+            font-size: 6rem;
+            margin-bottom: 25px;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        .match-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #e63946;
+            margin-bottom: 20px;
+        }
+        
+        .match-text {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        
+        .btn-close-match {
+            background: linear-gradient(135deg, #e63946, #d62828);
+            border: none;
+            border-radius: 28px;
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+        }
+        
+        .btn-close-match:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            .profile-card {
+                padding: 25px 20px;
+            }
+            
+            .profile-avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .btn-action {
+                width: 70px;
+                height: 70px;
+                font-size: 2.2rem;
+            }
+            
+            .match-content {
+                padding: 40px 30px;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div class="home-screen" id="homeScreen">
+            <div class="app-header">
+                <div class="header-content">
+                    <div class="header-logo">💕 Vianza</div>
+                </div>
+            </div>
+            <div class="profiles-container" id="profilesContainer"></div>
+        </div>
+
+        <!-- Matches Screen -->
+        <div class="matches-screen" id="matchesScreen">
+            <div class="app-header">
+                <div class="header-content">
+                    <div class="header-logo">💬 Matches Kamu</div>
+                </div>
+            </div>
+            <div class="matches-container" id="matchesContainer"></div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div class="chat-screen" id="chatScreen">
+            <div class="chat-header">
+                <button class="btn-back" onclick="closeChat()">←</button>
+                <div class="chat-avatar" id="chatAvatar"></div>
+                <div class="chat-partner-name" id="chatPartnerName"></div>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Tulis pesan dalam Bahasa Indonesia..." onkeypress="handleKeyPress(event)">
+                <button class="btn-send" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="bottomNav">
+            <div class="nav-item active" onclick="showHome()">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Beranda</div>
+            </div>
+            <div class="nav-item" onclick="showMatches()">
+                <div class="nav-icon">💬</div>
+                <div class="nav-label">Matches</div>
+            </div>
+        </div>
+
+        <!-- Match Notification -->
+        <div class="match-notification" id="matchNotification">
+            <div class="match-content">
+                <div class="match-icon">🎉</div>
+                <h2 class="match-title">Cocok!</h2>
+                <p class="match-text" id="matchText"></p>
+                <button class="btn-close-match" onclick="closeMatchNotification()">Mulai Ngobrol</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentProfileIndex = 0;
+        let currentChatPartner = null;
+
+        // Sample Profiles Database
+        const sampleProfiles = [
+            {id: 1, name: "Sarah Wijaya", age: 23, interests: ["Musik", "Film", "Traveling", "Kuliner"]},
+            {id: 2, name: "Andi Pratama", age: 25, interests: ["Olahraga", "Gaming", "Teknologi", "Film"]},
+            {id: 3, name: "Maya Kusuma", age: 22, interests: ["Membaca", "Seni", "Fotografi", "Musik"]},
+            {id: 4, name: "Rizki Ramadhan", age: 24, interests: ["Traveling", "Kuliner", "Fotografi", "Olahraga"]},
+            {id: 5, name: "Dina Amelia", age: 21, interests: ["Film", "Musik", "Seni", "Membaca"]},
+            {id: 6, name: "Budi Santoso", age: 26, interests: ["Gaming", "Teknologi", "Olahraga", "Film"]},
+            {id: 7, name: "Putri Lestari", age: 23, interests: ["Kuliner", "Traveling", "Fotografi", "Musik"]},
+            {id: 8, name: "Fajar Nugroho", age: 25, interests: ["Olahraga", "Traveling", "Gaming", "Teknologi"]},
+            {id: 9, name: "Siti Nurhaliza", age: 22, interests: ["Musik", "Seni", "Membaca", "Fotografi"]},
+            {id: 10, name: "Arif Rahman", age: 24, interests: ["Film", "Gaming", "Teknologi", "Musik"]},
+            {id: 11, name: "Dewi Ananda", age: 23, interests: ["Traveling", "Kuliner", "Musik", "Fotografi"]},
+            {id: 12, name: "Hendra Wijaya", age: 27, interests: ["Olahraga", "Film", "Gaming", "Teknologi"]},
+            {id: 13, name: "Lestari Putri", age: 22, interests: ["Seni", "Membaca", "Musik", "Kuliner"]},
+            {id: 14, name: "Dimas Prasetyo", age: 26, interests: ["Teknologi", "Gaming", "Film", "Olahraga"]},
+            {id: 15, name: "Citra Dewi", age: 24, interests: ["Fotografi", "Traveling", "Musik", "Seni"]}
+        ];
+
+        // Initialize App
+        window.onload = function() {
+            if (!localStorage.getItem('vianzaLikedProfiles')) {
+                localStorage.setItem('vianzaLikedProfiles', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('vianzaMatches')) {
+                localStorage.setItem('vianzaMatches', JSON.stringify([]));
+            }
+            
+            showHome();
+        };
+
+        // Home Screen Functions
+        function showHome() {
+            document.getElementById('homeScreen').style.display = 'block';
+            document.getElementById('matchesScreen').style.display = 'none';
+            document.getElementById('chatScreen').style.display = 'none';
+            document.getElementById('bottomNav').style.display = 'flex';
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
+            
+            currentProfileIndex = 0;
+            displayCurrentProfile();
+        }
+
+        function displayCurrentProfile() {
+            const container = document.getElementById('profilesContainer');
+            const likedProfiles = JSON.parse(localStorage.getItem('vianzaLikedProfiles') || '[]');
+            
+            const availableProfiles = sampleProfiles.filter(p => !likedProfiles.includes(p.id));
+            
+            if (currentProfileIndex >= availableProfiles.length) {
+                container.innerHTML = `
+                    <div class="no-profiles">
+                        <div class="no-profiles-icon">🎊</div>
+                        <h3>Tidak Ada Profil Lagi</h3>
+                        <p>Kamu sudah melihat semua profil yang tersedia. Cek halaman Matches untuk melihat siapa saja yang cocok denganmu! 💕</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const profile = availableProfiles[currentProfileIndex];
+            const initial = profile.name.charAt(0).toUpperCase();
+            
+            container.innerHTML = `
+                <div class="profile-card">
+                    <div class="profile-avatar">${initial}</div>
+                    <div class="profile-info">
+                        <div class="profile-name">${profile.name}</div>
+                        <div class="profile-age">${profile.age} tahun</div>
+                        <div class="profile-interests">
+                            ${profile.interests.map(interest => 
+                                `<span class="interest-badge">${interest}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-skip" onclick="skipProfile()" title="Skip">✕</button>
+                        <button class="btn-action btn-match" onclick="likeProfile(${profile.id})" title="Match">❤️</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function skipProfile() {
+            currentProfileIndex++;
+            displayCurrentProfile();
+        }
+
+        function likeProfile(profileId) {
+            const profile = sampleProfiles.find(p => p.id === profileId);
+            
+            const likedProfiles = JSON.parse(localStorage.getItem('vianzaLikedProfiles') || '[]');
+            likedProfiles.push(profileId);
+            localStorage.setItem('vianzaLikedProfiles', JSON.stringify(likedProfiles));
+
+            // Match probability 70%
+            if (Math.random() > 0.3) {
+                const matches = JSON.parse(localStorage.getItem('vianzaMatches') || '[]');
+                
+                if (!matches.find(m => m.id === profileId)) {
+                    matches.push({
+                        id: profile.id,
+                        name: profile.name,
+                        age: profile.age,
+                        interests: profile.interests,
+                        messages: []
+                    });
+                    localStorage.setItem('vianzaMatches', JSON.stringify(matches));
+                    
+                    showMatchNotification(profile.name);
+                }
+            }
+
+            currentProfileIndex++;
+            displayCurrentProfile();
+        }
+
+        // Match Notification
+        function showMatchNotification(partnerName) {
+            document.getElementById('matchText').textContent = 
+                `Kamu dan ${partnerName} saling suka! 💕 Yuk mulai ngobrol sekarang!`;
+            document.getElementById('matchNotification').style.display = 'flex';
+        }
+
+        function closeMatchNotification() {
+            document.getElementById('matchNotification').style.display = 'none';
+            showMatches();
+        }
+
+        // Matches Screen Functions
+        function showMatches() {
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('chatScreen').style.display = 'none';
+            document.getElementById('matchesScreen').style.display = 'block';
+            document.getElementById('bottomNav').style.display = 'flex';
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[1].classList.add('active');
+            
+            displayMatches();
+        }
+
+        function displayMatches() {
+            const container = document.getElementById('matchesContainer');
+            const matches = JSON.parse(localStorage.getItem('vianzaMatches') || '[]');
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="no-matches">
+                        <div class="no-matches-icon">💔</div>
+                        <h3>Belum Ada Matches</h3>
+                        <p>Yuk mulai swipe profil untuk menemukan pasangan yang cocok denganmu! 💕</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = matches.map(match => {
+                const initial = match.name.charAt(0).toUpperCase();
+                const lastMessage = match.messages && match.messages.length > 0 
+                    ? match.messages[match.messages.length - 1].text 
+                    : 'Mulai percakapan sekarang...';
+                
+                const unreadBadge = match.messages && match.messages.length > 0 
+                    ? '' 
+                    : '<span class="match-badge">Match Baru!</span>';
+                
+                return `
+                    <div class="match-card" onclick="openChat(${match.id})">
+                        <div class="match-avatar">${initial}</div>
+                        <div class="match-info">
+                            <div class="match-name">${match.name}, ${match.age}</div>
+                            <div class="match-message">${lastMessage}</div>
+                        </div>
+                        ${unreadBadge}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Chat Screen Functions
+        function openChat(matchId) {
+            const matches = JSON.parse(localStorage.getItem('vianzaMatches') || '[]');
+            currentChatPartner = matches.find(m => m.id === matchId);
+            
+            if (!currentChatPartner) return;
+
+            const initial = currentChatPartner.name.charAt(0).toUpperCase();
+            
+            document.getElementById('chatAvatar').textContent = initial;
+            document.getElementById('chatPartnerName').textContent = currentChatPartner.name;
+            
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('matchesScreen').style.display = 'none';
+            document.getElementById('bottomNav').style.display = 'none';
+            document.getElementById('chatScreen').style.display = 'block';
+            
+            displayMessages();
+        }
+
+        function displayMessages() {
+            const container = document.getElementById('chatMessages');
+            
+            if (!currentChatPartner.messages || currentChatPartner.messages.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = currentChatPartner.messages.map(msg => `
+                <div class="message ${msg.sender === 'user' ? 'sent' : 'received'}">
+                    <div class="message-bubble">${msg.text}</div>
+                </div>
+            `).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            if (!currentChatPartner.messages) {
+                currentChatPartner.messages = [];
+            }
+
+            currentChatPartner.messages.push({
+                sender: 'user',
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+
+            updateMatchInStorage();
+
+            input.value = '';
+            displayMessages();
+
+            // Simulate partner response (Indonesian)
+            setTimeout(() => {
+                const responses = [
+                    "Hai! Senang banget bisa match sama kamu 😊",
+                    "Wah menarik nih! Cerita lebih banyak dong",
+                    "Haha iya bener banget!",
+                    "Kayaknya kita banyak kesamaan deh",
+                    "Setuju banget sama kamu! 👍",
+                    "Wah seru banget tuh! Boleh nih kapan-kapan kita coba bareng",
+                    "Aku juga suka banget sama hal itu!",
+                    "Oke deh, nanti kita atur waktu yaa",
+                    "Keren! Kayaknya kamu orangnya asik banget 😄",
+                    "Mantap! Sepertinya kita cocok nih",
+                    "Wow menarik banget! Cerita lebih detail dong",
+                    "Aku juga lagi nyari temen buat ke sana nih!",
+                    "Bener banget, aku sependapat sama kamu",
+                    "Asik banget kayaknya! Boleh lah kapan-kapan",
+                    "Hehe iya, aku juga sering gitu kok",
+                    "Wah sama dong! Kita punya hobi yang mirip ya",
+                    "Keren banget! Pasti seru tuh pengalamannya",
+                    "Oke siap! Nanti kabarin aja ya kalau ada waktu",
+                    "Iya nih, aku juga lagi tertarik banget sama itu",
+                    "Boleh banget! Aku tunggu kabar selanjutnya ya 😊"
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                
+                currentChatPartner.messages.push({
+                    sender: 'partner',
+                    text: randomResponse,
+                    timestamp: new Date().toISOString()
+                });
+
+                updateMatchInStorage();
+                displayMessages();
+            }, 1500);
+        }
+
+        function updateMatchInStorage() {
+            const matches = JSON.parse(localStorage.getItem('vianzaMatches') || '[]');
+            const index = matches.findIndex(m => m.id === currentChatPartner.id);
+            
+            if (index > -1) {
+                matches[index] = currentChatPartner;
+                localStorage.setItem('vianzaMatches', JSON.stringify(matches));
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function closeChat() {
+            document.getElementById('chatScreen').style.display = 'none';
+            showMatches();
+        }
+    </script>
+</body>
+</html>
